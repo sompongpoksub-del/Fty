@@ -1,0 +1,25 @@
+local Players = game:GetService("Players")
+
+-- สร้าง Leaderstats ระบบเงินเมื่อผู้เล่นเข้าเกม
+Players.PlayerAdded:Connect(function(player)
+	local leaderstats = Instance.new("Folder")
+	leaderstats.Name = "leaderstats"
+	leaderstats.Parent = player
+
+	local coins = Instance.new("IntValue")
+	coins.Name = "Coins"
+	coins.Value = 0
+	coins.Parent = leaderstats
+
+	-- คำสั่งเสกเงินผ่านช่องแชท (พิมพ์: /addmoney จำนวนเงิน)
+	player.Chatted:Connect(function(message)
+		local args = string.split(message, " ")
+		if args[1] == "/addmoney" and args[2] then
+			local amount = tonumber(args[2])
+			if amount and player:FindFirstChild("leaderstats") then
+				player.leaderstats.Coins.Value += amount
+				print(player.Name .. " ได้รับเงินจำนวน: " .. amount)
+			end
+		end
+	end)
+end)
